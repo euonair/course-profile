@@ -167,6 +167,9 @@ def run(files: Files) -> tuple[list[tuple[str, str, str, bool]], dict[str, int]]
     jt("plain-text prerequisite (C17 Text)", lambda r: r.update(coursePrerequisites=["Machine Learning passed"]), True)
     jt("language-tagged prerequisite", lambda r: r.update(coursePrerequisites=[{"@value": "Maschinelles Lernen", "@language": "de"}]), True)
     jt("explicit none only", lambda r: r.update(coursePrerequisites=[none]), True)
+    none_iri = {"@id": NS["euonair"] + "none"}
+    jt("explicit none in full IRI form plus a real prerequisite", lambda r: r["coursePrerequisites"].append(none_iri), False)
+    jt("explicit none in full IRI form only", lambda r: r.update(coursePrerequisites=[none_iri]), True)
     jt("full IRI for unit type", lambda r: r.update({"euonair:unitType": {"@id": NS["euvoc"] + "unit-type/course"}}), True)
 
     # Tests run by both validators: the JSON Schema and the SHACL shapes must agree.
@@ -212,6 +215,7 @@ def run(files: Files) -> tuple[list[tuple[str, str, str, bool]], dict[str, int]]
                                 "euonair:disclosureRequirement": {"@id": "euvoc:ai-disclosure/not-a-real-value"}}}), False)
     both("course-default before a gate on the course-level policy", lambda r: r["euonair:aiUsePolicy"].update(
         {"euonair:gatedBy": {"@id": "https://example.edu/course-units/NLP-3060#ac3"}, "euonair:beforeGate": {"@id": "euvoc:before-gate/course-default"}}), False)
+    both("course-level policy without permission level", lambda r: r["euonair:aiUsePolicy"].pop("euonair:permissionLevel"), False)
     both("full IRI for grading mode", lambda r: r.update({"euonair:gradingMode": {"@id": voc + "grading/pass-fail"}}), True)
     both("full IRI for AI permission level", lambda r: r["euonair:aiUsePolicy"].update(
         {"euonair:permissionLevel": {"@id": voc + "ai-permission/not-permitted"}}), True)

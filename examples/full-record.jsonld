@@ -254,9 +254,8 @@
         "@id": "euvoc:dqr-category/skills"
       },
       "euonair:relatedSkill": {
-        "@id": "http://data.europa.eu/esco/skill/PLACEHOLDER",
         "@type": "DefinedTerm",
-        "name": "(ESCO skill to be selected; placeholder)",
+        "name": "Natural language processing (ESCO concept to be linked)",
         "inDefinedTermSet": "ESCO"
       }
     },
@@ -451,6 +450,9 @@
         "euonair:excludedPurpose": [
           {
             "@id": "euvoc:ai-purpose/generating-submitted-text"
+          },
+          {
+            "@id": "euvoc:ai-purpose/generating-submitted-code"
           }
         ],
         "euonair:disclosureRequirement": {
@@ -474,7 +476,7 @@
           }
         ],
         "euonair:note": {
-          "@value": "AI may help with code and explanations. The team selects and justifies the metrics, interprets the results, weighs the risks and makes the release decision itself. The evaluation report and the decision memo are written by the team. Append the prompt log and state how outputs were checked.",
+          "@value": "AI may help with code and explanations, but the team remains the author of the submitted code. The team selects and justifies the metrics, interprets the results, weighs the risks and makes the release decision itself. The evaluation report and the decision memo are written by the team. Append the prompt log and state how outputs were checked.",
           "@language": "en"
         },
         "euonair:gatedBy": {
@@ -619,6 +621,9 @@
         "@id": "euvoc:ai-purpose/explanation"
       },
       {
+        "@id": "euvoc:ai-purpose/summarisation"
+      },
+      {
         "@id": "euvoc:ai-purpose/literature-search"
       },
       {
@@ -626,6 +631,12 @@
       },
       {
         "@id": "euvoc:ai-purpose/exam-practice"
+      },
+      {
+        "@id": "euvoc:ai-purpose/language-editing"
+      },
+      {
+        "@id": "euvoc:ai-purpose/translation"
       }
     ],
     "euonair:excludedPurpose": [

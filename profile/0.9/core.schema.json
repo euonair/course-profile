@@ -626,7 +626,10 @@
       "additionalProperties": false,
       "properties": {
         "@id": {
-          "const": "euonair:none"
+          "enum": [
+            "euonair:none",
+            "https://w3id.org/euonair/course#none"
+          ]
         }
       }
     },
@@ -653,7 +656,10 @@
                 },
                 {
                   "not": {
-                    "const": "euonair:none"
+                    "enum": [
+                      "euonair:none",
+                      "https://w3id.org/euonair/course#none"
+                    ]
                   }
                 }
               ]
@@ -969,7 +975,11 @@
         "euonair:beforeGate": [
           "euonair:gatedBy"
         ]
-      }
+      },
+      "required": [
+        "euonair:permissionLevel",
+        "euonair:disclosureRequirement"
+      ]
     }
   }
 }
