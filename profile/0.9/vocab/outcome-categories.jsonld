@@ -21,7 +21,7 @@
         }
       ],
       "description": {
-        "@value": "Categories of the level descriptors of the European Qualifications Framework (Council Recommendation of 22 May 2017). Default list for outcome categories (A02).",
+        "@value": "Categories of the level descriptors of the European Qualifications Framework (Council Recommendation of 22 May 2017). General list for outcome categories (A02), for use where no national or own list applies.",
         "@language": "en"
       },
       "hasDefinedTerm": [
