@@ -64,7 +64,7 @@
     {
       "@type": "Syllabus",
       "position": 1,
-      "name": "Language tasks, text data and tokenization",
+      "name": "Language tasks, text data and tokenisation",
       "timeRequired": "PT15H"
     },
     {
@@ -226,7 +226,7 @@
       ],
       "termCode": "LO2",
       "description": {
-        "@value": "Explain how a Transformer language model turns text into predictions, from tokenization and embeddings through attention to decoding.",
+        "@value": "Explain how a Transformer language model turns text into predictions, from tokenisation and embeddings through attention to decoding.",
         "@language": "en"
       },
       "euonair:cognitiveLevel": {
@@ -590,7 +590,7 @@
   "euonair:scope": {
     "@type": "euonair:ScopeStatement",
     "euonair:includedTopic": [
-      "tokenization",
+      "tokenisation",
       "word embeddings",
       "attention and Transformer",
       "decoding",

@@ -132,6 +132,7 @@ shapes:MetadataRecordShape a sh:NodeShape ;
     sh:property [ sh:path euonair:generationMethod ; sh:name "R09 Generation method" ; sh:severity sh:Violation ; sh:minCount 1 ; sh:maxCount 1 ] ;
     sh:property [ sh:path schema:digitalSourceType ; sh:name "R09 Generation method" ; sh:severity sh:Violation ; sh:maxCount 1 ] ;
     sh:property [ sh:path schema:creativeWorkStatus ; sh:name "R10 Review / approval status" ; sh:severity sh:Info ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dcterms:dateAccepted ; sh:name "R10 Review / approval status" ; sh:severity sh:Info ; sh:maxCount 1 ] ;
     sh:property [ sh:path euonair:lastReviewed ; sh:name "R11 Last reviewed" ; sh:severity sh:Info ; sh:maxCount 1 ] ;
     sh:property [ sh:path schema:maintainer ; sh:name "R12 Responsible party" ; sh:severity sh:Info ; sh:maxCount 1 ] .
 
