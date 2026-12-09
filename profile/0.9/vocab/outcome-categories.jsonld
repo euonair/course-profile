@@ -1,0 +1,347 @@
+{
+  "@context": {
+    "@vocab": "http://schema.org/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "euvoc": "https://w3id.org/euonair/vocab/",
+    "hasDefinedTerm": {
+      "@container": "@list"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "euvoc:eqf-category",
+      "@type": [
+        "DefinedTermSet",
+        "skos:ConceptScheme"
+      ],
+      "name": [
+        {
+          "@value": "EQF descriptor categories",
+          "@language": "en"
+        }
+      ],
+      "description": {
+        "@value": "Categories of the level descriptors of the European Qualifications Framework (Council Recommendation of 22 May 2017). Default list for outcome categories (A02).",
+        "@language": "en"
+      },
+      "hasDefinedTerm": [
+        {
+          "@id": "euvoc:eqf-category/knowledge",
+          "@type": [
+            "DefinedTerm",
+            "skos:Concept"
+          ],
+          "termCode": "knowledge",
+          "name": [
+            {
+              "@value": "Knowledge",
+              "@language": "en"
+            }
+          ],
+          "inDefinedTermSet": {
+            "@id": "euvoc:eqf-category"
+          },
+          "skos:inScheme": {
+            "@id": "euvoc:eqf-category"
+          }
+        },
+        {
+          "@id": "euvoc:eqf-category/skills",
+          "@type": [
+            "DefinedTerm",
+            "skos:Concept"
+          ],
+          "termCode": "skills",
+          "name": [
+            {
+              "@value": "Skills",
+              "@language": "en"
+            }
+          ],
+          "inDefinedTermSet": {
+            "@id": "euvoc:eqf-category"
+          },
+          "skos:inScheme": {
+            "@id": "euvoc:eqf-category"
+          }
+        },
+        {
+          "@id": "euvoc:eqf-category/responsibility-autonomy",
+          "@type": [
+            "DefinedTerm",
+            "skos:Concept"
+          ],
+          "termCode": "responsibility-autonomy",
+          "name": [
+            {
+              "@value": "Responsibility and autonomy",
+              "@language": "en"
+            }
+          ],
+          "inDefinedTermSet": {
+            "@id": "euvoc:eqf-category"
+          },
+          "skos:inScheme": {
+            "@id": "euvoc:eqf-category"
+          }
+        }
+      ]
+    },
+    {
+      "@id": "euvoc:dqr-category",
+      "@type": [
+        "DefinedTermSet",
+        "skos:ConceptScheme"
+      ],
+      "name": [
+        {
+          "@value": "DQR categories",
+          "@language": "en"
+        },
+        {
+          "@value": "DQR-Kategorien",
+          "@language": "de"
+        }
+      ],
+      "description": {
+        "@value": "Four-column structure of the German Qualifications Framework (DQR): professional competence (knowledge, skills) and personal competence (social competence, autonomy). Correspondence to the EQF as stated in the DQR handbook (2013).",
+        "@language": "en"
+      },
+      "hasDefinedTerm": [
+        {
+          "@id": "euvoc:dqr-category/knowledge",
+          "@type": [
+            "DefinedTerm",
+            "skos:Concept"
+          ],
+          "termCode": "knowledge",
+          "name": [
+            {
+              "@value": "Professional competence: knowledge",
+              "@language": "en"
+            },
+            {
+              "@value": "Fachkompetenz: Wissen",
+              "@language": "de"
+            }
+          ],
+          "inDefinedTermSet": {
+            "@id": "euvoc:dqr-category"
+          },
+          "skos:inScheme": {
+            "@id": "euvoc:dqr-category"
+          },
+          "skos:exactMatch": {
+            "@id": "euvoc:eqf-category/knowledge"
+          },
+          "skos:scopeNote": {
+            "@value": "Used synonymously with 'Kenntnisse' (EQF knowledge), DQR handbook.",
+            "@language": "en"
+          }
+        },
+        {
+          "@id": "euvoc:dqr-category/skills",
+          "@type": [
+            "DefinedTerm",
+            "skos:Concept"
+          ],
+          "termCode": "skills",
+          "name": [
+            {
+              "@value": "Professional competence: skills",
+              "@language": "en"
+            },
+            {
+              "@value": "Fachkompetenz: Fertigkeiten",
+              "@language": "de"
+            }
+          ],
+          "inDefinedTermSet": {
+            "@id": "euvoc:dqr-category"
+          },
+          "skos:inScheme": {
+            "@id": "euvoc:dqr-category"
+          },
+          "skos:exactMatch": {
+            "@id": "euvoc:eqf-category/skills"
+          },
+          "skos:scopeNote": {
+            "@value": "Defined as in the EQF, DQR handbook.",
+            "@language": "en"
+          }
+        },
+        {
+          "@id": "euvoc:dqr-category/social-competence",
+          "@type": [
+            "DefinedTerm",
+            "skos:Concept"
+          ],
+          "termCode": "social-competence",
+          "name": [
+            {
+              "@value": "Personal competence: social competence",
+              "@language": "en"
+            },
+            {
+              "@value": "Personale Kompetenz: Sozialkompetenz",
+              "@language": "de"
+            }
+          ],
+          "inDefinedTermSet": {
+            "@id": "euvoc:dqr-category"
+          },
+          "skos:inScheme": {
+            "@id": "euvoc:dqr-category"
+          },
+          "skos:scopeNote": {
+            "@value": "No clean EQF correspondence. Teamwork and leadership relate to EQF responsibility and autonomy, communication is part of skills in other frameworks.",
+            "@language": "en"
+          }
+        },
+        {
+          "@id": "euvoc:dqr-category/autonomy",
+          "@type": [
+            "DefinedTerm",
+            "skos:Concept"
+          ],
+          "termCode": "autonomy",
+          "name": [
+            {
+              "@value": "Personal competence: autonomy",
+              "@language": "en"
+            },
+            {
+              "@value": "Personale Kompetenz: Selbständigkeit",
+              "@language": "de"
+            }
+          ],
+          "inDefinedTermSet": {
+            "@id": "euvoc:dqr-category"
+          },
+          "skos:inScheme": {
+            "@id": "euvoc:dqr-category"
+          },
+          "skos:broadMatch": {
+            "@id": "euvoc:eqf-category/responsibility-autonomy"
+          },
+          "skos:scopeNote": {
+            "@value": "Part of EQF responsibility and autonomy, DQR handbook.",
+            "@language": "en"
+          }
+        }
+      ]
+    },
+    {
+      "@id": "euvoc:prk-category",
+      "@type": [
+        "DefinedTermSet",
+        "skos:ConceptScheme"
+      ],
+      "name": [
+        {
+          "@value": "PRK categories",
+          "@language": "en"
+        },
+        {
+          "@value": "Kategorie PRK",
+          "@language": "pl"
+        }
+      ],
+      "description": {
+        "@value": "Descriptor categories of the Polish Qualifications Framework (PRK): knowledge, skills, social competence (User's guide, 2017). Correspondence to the EQF by descriptor category.",
+        "@language": "en"
+      },
+      "hasDefinedTerm": [
+        {
+          "@id": "euvoc:prk-category/knowledge",
+          "@type": [
+            "DefinedTerm",
+            "skos:Concept"
+          ],
+          "termCode": "knowledge",
+          "name": [
+            {
+              "@value": "Knowledge",
+              "@language": "en"
+            },
+            {
+              "@value": "Wiedza",
+              "@language": "pl"
+            }
+          ],
+          "inDefinedTermSet": {
+            "@id": "euvoc:prk-category"
+          },
+          "skos:inScheme": {
+            "@id": "euvoc:prk-category"
+          },
+          "skos:closeMatch": {
+            "@id": "euvoc:eqf-category/knowledge"
+          }
+        },
+        {
+          "@id": "euvoc:prk-category/skills",
+          "@type": [
+            "DefinedTerm",
+            "skos:Concept"
+          ],
+          "termCode": "skills",
+          "name": [
+            {
+              "@value": "Skills",
+              "@language": "en"
+            },
+            {
+              "@value": "Umiejętności",
+              "@language": "pl"
+            }
+          ],
+          "inDefinedTermSet": {
+            "@id": "euvoc:prk-category"
+          },
+          "skos:inScheme": {
+            "@id": "euvoc:prk-category"
+          },
+          "skos:closeMatch": {
+            "@id": "euvoc:eqf-category/skills"
+          },
+          "skos:scopeNote": {
+            "@value": "Includes problem solving, applying knowledge, learning and communication.",
+            "@language": "en"
+          }
+        },
+        {
+          "@id": "euvoc:prk-category/social-competence",
+          "@type": [
+            "DefinedTerm",
+            "skos:Concept"
+          ],
+          "termCode": "social-competence",
+          "name": [
+            {
+              "@value": "Social competence",
+              "@language": "en"
+            },
+            {
+              "@value": "Kompetencje społeczne",
+              "@language": "pl"
+            }
+          ],
+          "inDefinedTermSet": {
+            "@id": "euvoc:prk-category"
+          },
+          "skos:inScheme": {
+            "@id": "euvoc:prk-category"
+          },
+          "skos:closeMatch": {
+            "@id": "euvoc:eqf-category/responsibility-autonomy"
+          },
+          "skos:scopeNote": {
+            "@value": "Identity, cooperation and responsibility.",
+            "@language": "en"
+          }
+        }
+      ]
+    }
+  ]
+}

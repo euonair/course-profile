@@ -22,6 +22,8 @@ A metadata application profile for course descriptions that AI tools and course 
 | `examples/full-record.jsonld` | Full example record of a fictitious course unit |
 | `examples/minimal-record.jsonld` | Illustrative core-level record |
 | `vocab/` | Seed vocabularies (`euvoc:`) |
+| `vocab/outcome-categories.jsonld` | Category lists for outcome categories (EQF, DQR, PRK) with their correspondence to the EQF categories |
+| `vocab/outcome-category-template.jsonld` | Template for an institution's own list of outcome categories |
 | `validate.py`, `validation/` | Validator for the example records against the JSON Schema and the SHACL shapes, with the pinned schema.org context |
 | `profile/0.9/` | Files of profile version 0.9, following the current 0.9.x release (each release is a git tag) |
 | `CITATION.cff` | Citation metadata |
@@ -34,7 +36,7 @@ The example records describe a fictitious course at a fictitious institution. Re
 uv run --with pyld --with rdflib --with pyshacl --with jsonschema python validate.py
 ```
 
-The validator runs offline. It expands both example records as published, with a pinned copy of the official schema.org context (fetched 2026-10-20), checks them against the JSON Schema and the SHACL shapes and runs negative tests with invalid variants (70 tests). Rules that need a semantic validator (sums of hours and weights, outcome references, AI-policy consistency) are not checked; passing shows that a record meets the implemented constraints, not conformance with every rule of the profile.
+The validator runs offline. It expands both example records as published, with a pinned copy of the official schema.org context (fetched 2026-10-20), checks them against the JSON Schema and the SHACL shapes checks the published category lists and runs negative tests with invalid variants (80 tests). Rules that need a semantic validator (sums of hours and weights, outcome references, AI-policy consistency) are not checked; passing shows that a record meets the implemented constraints, not conformance with every rule of the profile.
 
 ## To cite
 

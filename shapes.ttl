@@ -104,7 +104,7 @@ shapes:LearningOutcomeShape a sh:NodeShape ;
     sh:targetClass euonair:LearningOutcome ;
     sh:targetObjectsOf schema:teaches ;
     sh:property [ sh:path euonair:cognitiveLevel ; sh:name "A01 Outcome cognitive level" ; sh:severity sh:Warning ; sh:maxCount 1 ] ;
-    sh:property [ sh:path euonair:competenceCategory ; sh:name "A02 Outcome competence category" ; sh:severity sh:Warning ; sh:maxCount 1 ] ;
+    sh:property [ sh:path euonair:outcomeCategory ; sh:name "A02 Outcome category" ; sh:severity sh:Warning ; sh:maxCount 1 ] ;
     sh:property [ sh:path euonair:contributesTo ; sh:name "A03 Link to programme outcomes" ; sh:severity sh:Warning ] ;
     sh:property [ sh:path euonair:relatedSkill ; sh:name "X07 External framework alignment" ; sh:severity sh:Info ] .
 
@@ -223,7 +223,14 @@ shapes:LearningOutcomeCoreShape a sh:NodeShape ;
     sh:nodeKind sh:IRI ;
     sh:severity sh:Violation ;
     sh:property [ sh:path schema:description ; sh:name "C13 Outcome statement" ; sh:severity sh:Violation ; sh:minCount 1 ] ;
-    sh:property [ sh:path euonair:contributesTo ; sh:name "A03 Link to programme outcomes" ; sh:severity sh:Violation ; sh:nodeKind sh:IRI ] .
+    sh:property [ sh:path euonair:contributesTo ; sh:name "A03 Link to programme outcomes" ; sh:severity sh:Violation ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path euonair:outcomeCategory ; sh:name "A02 Outcome category" ; sh:severity sh:Violation ; sh:nodeKind sh:IRI ] .
+
+# A category described in the record (embedded list) must name its list (Annex A.6). Categories that are only referenced are not checked here.
+shapes:OutcomeCategoryCoreShape a sh:NodeShape ;
+    sh:targetObjectsOf euonair:outcomeCategory ;
+    sh:property [ sh:path schema:inDefinedTermSet ; sh:name "A02 Category list" ; sh:severity sh:Violation ; sh:nodeKind sh:IRI ; sh:maxCount 1 ] ;
+    sh:or ( [ sh:path schema:name ; sh:maxCount 0 ] [ sh:path schema:inDefinedTermSet ; sh:minCount 1 ] ) .
 
 shapes:LearningActivityCoreShape a sh:NodeShape ;
     sh:targetObjectsOf euonair:learningActivity ;

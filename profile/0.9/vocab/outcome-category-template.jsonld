@@ -1,0 +1,78 @@
+{
+  "@context": {
+    "@vocab": "http://schema.org/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "euvoc": "https://w3id.org/euonair/vocab/",
+    "hasDefinedTerm": {
+      "@container": "@list"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://example.edu/vocab/outcome-categories",
+      "@type": [
+        "DefinedTermSet",
+        "skos:ConceptScheme"
+      ],
+      "name": [
+        {
+          "@value": "Outcome categories of Example University (replace)",
+          "@language": "en"
+        }
+      ],
+      "description": {
+        "@value": "Template for an institution's own list of outcome categories (EUonAIR profile, element A02). Publish it at a stable IRI, keep the IRIs of the categories stable and give the categories in the order in which they are shown. State a correspondence to an EQF category only where one exists.",
+        "@language": "en"
+      },
+      "hasDefinedTerm": [
+        {
+          "@id": "https://example.edu/vocab/outcome-categories/subject-specific",
+          "@type": [
+            "DefinedTerm",
+            "skos:Concept"
+          ],
+          "termCode": "subject-specific",
+          "name": [
+            {
+              "@value": "Subject-specific competences (replace)",
+              "@language": "en"
+            }
+          ],
+          "inDefinedTermSet": {
+            "@id": "https://example.edu/vocab/outcome-categories"
+          },
+          "skos:inScheme": {
+            "@id": "https://example.edu/vocab/outcome-categories"
+          },
+          "skos:closeMatch": {
+            "@id": "euvoc:eqf-category/skills"
+          }
+        },
+        {
+          "@id": "https://example.edu/vocab/outcome-categories/methods",
+          "@type": [
+            "DefinedTerm",
+            "skos:Concept"
+          ],
+          "termCode": "methods",
+          "name": [
+            {
+              "@value": "Methodological competences (replace)",
+              "@language": "en"
+            }
+          ],
+          "inDefinedTermSet": {
+            "@id": "https://example.edu/vocab/outcome-categories"
+          },
+          "skos:inScheme": {
+            "@id": "https://example.edu/vocab/outcome-categories"
+          },
+          "skos:scopeNote": {
+            "@value": "No EQF correspondence stated (example).",
+            "@language": "en"
+          }
+        }
+      ]
+    }
+  ]
+}

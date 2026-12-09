@@ -31,13 +31,15 @@ class Files:
     schemaorg_context: Path
     minimal: Path
     full: Path
+    categories: Path
 
     @classmethod
     def repository(cls, root: Path) -> "Files":
         """Layout of the published repository."""
         return cls(root / "context.jsonld", root / "core.schema.json", root / "shapes.ttl",
                    root / "validation" / "schemaorg-context_2026-10-20.jsonld",
-                   root / "examples" / "minimal-record.jsonld", root / "examples" / "full-record.jsonld")
+                   root / "examples" / "minimal-record.jsonld", root / "examples" / "full-record.jsonld",
+                   root / "vocab" / "outcome-categories.jsonld")
 
 
 def document_loader(files: Files):
@@ -218,6 +220,26 @@ def run(files: Files) -> tuple[list[tuple[str, str, str, bool]], dict[str, int]]
     both("incomplete range (minimum only)", lambda r: drop(ac(r, "euonair:weightMin"), "euonair:weightMax"), False)
     both("exact weight plus complete range", lambda r: ac(r, "euonair:weightPercent").update(
         {"euonair:weightMin": 10, "euonair:weightMax": 30}), False)
+    # Outcome categories (A02): open lists referenced by IRI. A category described in the record must name its list.
+    lo = lambda r: r["teaches"][0]
+    own = "https://example.edu/vocab/outcome-categories"
+    both("category from an institution's own list (reference only)", lambda r: lo(r).update(
+        {"euonair:outcomeCategory": {"@id": own + "/methods"}}), True)
+    both("category described in the record with its list", lambda r: lo(r).update(
+        {"euonair:outcomeCategory": {"@id": own + "/methods", "@type": "DefinedTerm", "name": "Methodological competences",
+                                     "inDefinedTermSet": {"@id": own}}}), True)
+    both("category described in the record without its list", lambda r: lo(r).update(
+        {"euonair:outcomeCategory": {"@id": own + "/methods", "@type": "DefinedTerm", "name": "Methodological competences"}}), False)
+    both("category as string literal", lambda r: lo(r).update({"euonair:outcomeCategory": "Fachkompetenz: Wissen"}), False)
+
+    # The published category lists: valid JSON-LD (inline context), and every category used by the examples that
+    # belongs to the euvoc: namespace is defined in them, with its list.
+    cats = rdflib.Graph().parse(data=files.categories.read_text(encoding="utf-8"), format="json-ld")
+    sets = set(cats.subjects(RDF.type, S.DefinedTermSet))
+    record("category lists: parsed", ">0 lists", f"{len(sets)} lists, {len(cats)} triples", len(sets) > 0)
+    used = {o for g in graphs.values() for o in g.objects(None, E.outcomeCategory) if str(o).startswith(NS["euvoc"])}
+    undefined = [str(o) for o in used if (o, S.inDefinedTermSet, None) not in cats]
+    record("example categories defined in the published lists", "0 undefined", f"{len(undefined)} undefined of {len(used)}", not undefined)
     return results, {n: len(g) for n, g in graphs.items()}
 
 

@@ -211,8 +211,8 @@
       "euonair:cognitiveLevel": {
         "@id": "euvoc:cognitive-level/apply"
       },
-      "euonair:competenceCategory": {
-        "@id": "euvoc:competence-category/skills"
+      "euonair:outcomeCategory": {
+        "@id": "euvoc:dqr-category/skills"
       },
       "euonair:contributesTo": {
         "@id": "https://example.edu/programmes/bsc-artificial-intelligence#plo2"
@@ -232,8 +232,8 @@
       "euonair:cognitiveLevel": {
         "@id": "euvoc:cognitive-level/understand"
       },
-      "euonair:competenceCategory": {
-        "@id": "euvoc:competence-category/knowledge"
+      "euonair:outcomeCategory": {
+        "@id": "euvoc:dqr-category/knowledge"
       }
     },
     {
@@ -250,8 +250,8 @@
       "euonair:cognitiveLevel": {
         "@id": "euvoc:cognitive-level/apply"
       },
-      "euonair:competenceCategory": {
-        "@id": "euvoc:competence-category/skills"
+      "euonair:outcomeCategory": {
+        "@id": "euvoc:dqr-category/skills"
       },
       "euonair:relatedSkill": {
         "@id": "http://data.europa.eu/esco/skill/PLACEHOLDER",
@@ -274,8 +274,8 @@
       "euonair:cognitiveLevel": {
         "@id": "euvoc:cognitive-level/evaluate"
       },
-      "euonair:competenceCategory": {
-        "@id": "euvoc:competence-category/skills"
+      "euonair:outcomeCategory": {
+        "@id": "euvoc:dqr-category/skills"
       },
       "euonair:contributesTo": {
         "@id": "https://example.edu/programmes/bsc-artificial-intelligence#plo4"
@@ -295,8 +295,8 @@
       "euonair:cognitiveLevel": {
         "@id": "euvoc:cognitive-level/evaluate"
       },
-      "euonair:competenceCategory": {
-        "@id": "euvoc:competence-category/responsibility-autonomy"
+      "euonair:outcomeCategory": {
+        "@id": "euvoc:dqr-category/autonomy"
       },
       "euonair:relatedSkill": {
         "@type": "DefinedTerm",
