@@ -106,6 +106,7 @@ shapes:LearningOutcomeShape a sh:NodeShape ;
     sh:property [ sh:path euonair:cognitiveLevel ; sh:name "A01 Outcome cognitive level" ; sh:severity sh:Warning ; sh:maxCount 1 ] ;
     sh:property [ sh:path euonair:outcomeCategory ; sh:name "A02 Outcome category" ; sh:severity sh:Warning ; sh:maxCount 1 ] ;
     sh:property [ sh:path euonair:contributesTo ; sh:name "A03 Link to programme outcomes" ; sh:severity sh:Warning ] ;
+    sh:property [ sh:path euonair:aiLearningGuidance ; sh:name "A22 Learning guidance on AI use per outcome" ; sh:severity sh:Warning ; sh:maxCount 1 ] ;
     sh:property [ sh:path euonair:relatedSkill ; sh:name "X07 External framework alignment" ; sh:severity sh:Info ] .
 
 shapes:AssessmentComponentShape a sh:NodeShape ;
@@ -294,6 +295,27 @@ shapes:CourseLevelBeforeGateShape a sh:NodeShape ;
     sh:targetObjectsOf euonair:aiUsePolicy ;
     sh:property [ sh:path euonair:beforeGate ; sh:name "A11 Rule before the gate: course-default not available at course level" ; sh:severity sh:Violation ;
                   sh:not [ sh:hasValue <https://w3id.org/euonair/vocab/before-gate/course-default> ] ] .
+
+# Learning guidance per outcome (A22, Annex C.2, precedence rule 11): a permission level, optionally purposes,
+# interaction-mode hint, verification expectation and note. Disclosure, input of course materials, tools,
+# institutional policy and gates stay with the course rule and are not allowed here.
+shapes:AiLearningGuidanceShape a sh:NodeShape ;
+    sh:targetClass euonair:AiLearningGuidance ;
+    sh:targetObjectsOf euonair:aiLearningGuidance ;
+    sh:property [ sh:path euonair:permissionLevel ; sh:name "A22 Permission level" ; sh:severity sh:Violation ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( <https://w3id.org/euonair/vocab/ai-permission/not-permitted> <https://w3id.org/euonair/vocab/ai-permission/restricted-to-listed-purposes> <https://w3id.org/euonair/vocab/ai-permission/scaffolding-only> <https://w3id.org/euonair/vocab/ai-permission/permitted-with-disclosure> <https://w3id.org/euonair/vocab/ai-permission/unrestricted> <https://w3id.org/euonair/vocab/ai-permission/required> ) ] ;
+    sh:property [ sh:path euonair:permittedPurpose ; sh:name "A22 Permitted purpose" ; sh:severity sh:Violation ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path euonair:excludedPurpose ; sh:name "A22 Excluded purpose" ; sh:severity sh:Violation ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path euonair:interactionModeHint ; sh:name "A22 Interaction-mode hint" ; sh:severity sh:Violation ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path euonair:verificationExpectation ; sh:name "A22 Verification expectation" ; sh:severity sh:Violation ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path euonair:disclosureRequirement ; sh:name "A22 Learning guidance takes no disclosureRequirement (course rule applies)" ; sh:severity sh:Violation ; sh:maxCount 0 ] ;
+    sh:property [ sh:path euonair:disclosureScope ; sh:name "A22 Learning guidance takes no disclosureScope (course rule applies)" ; sh:severity sh:Violation ; sh:maxCount 0 ] ;
+    sh:property [ sh:path euonair:materialInput ; sh:name "A22 Learning guidance takes no materialInput (course rule applies)" ; sh:severity sh:Violation ; sh:maxCount 0 ] ;
+    sh:property [ sh:path euonair:approvedTool ; sh:name "A22 Learning guidance takes no approvedTool (course rule applies)" ; sh:severity sh:Violation ; sh:maxCount 0 ] ;
+    sh:property [ sh:path euonair:institutionalPolicy ; sh:name "A22 Learning guidance takes no institutionalPolicy (course rule applies)" ; sh:severity sh:Violation ; sh:maxCount 0 ] ;
+    sh:property [ sh:path euonair:gatedBy ; sh:name "A22 Learning guidance takes no gatedBy (course rule applies)" ; sh:severity sh:Violation ; sh:maxCount 0 ] ;
+    sh:property [ sh:path euonair:beforeGate ; sh:name "A22 Learning guidance takes no beforeGate (course rule applies)" ; sh:severity sh:Violation ; sh:maxCount 0 ] ;
+    sh:property [ sh:path euonair:assessmentAiClass ; sh:name "A22 Learning guidance takes no assessmentAiClass (course rule applies)" ; sh:severity sh:Violation ; sh:maxCount 0 ] ;
+    sh:property [ sh:path euonair:protectsOutcome ; sh:name "A22 Learning guidance takes no protectsOutcome (course rule applies)" ; sh:severity sh:Violation ; sh:maxCount 0 ] .
 
 shapes:MetadataRecordCoreShape a sh:NodeShape ;
     sh:targetObjectsOf euonair:metadataRecord ;

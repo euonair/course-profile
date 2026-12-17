@@ -216,6 +216,19 @@
       },
       "euonair:contributesTo": {
         "@id": "https://example.edu/programmes/bsc-artificial-intelligence#plo2"
+      },
+      "euonair:aiLearningGuidance": {
+        "@type": "euonair:AiLearningGuidance",
+        "euonair:permissionLevel": {
+          "@id": "euvoc:ai-permission/scaffolding-only"
+        },
+        "euonair:interactionModeHint": {
+          "@id": "euvoc:ai-interaction/socratic"
+        },
+        "euonair:note": {
+          "@value": "Write your task specifications yourself. AI tools may ask questions about your draft and point to gaps, but do not write the specification. The oral examination is taken without AI.",
+          "@language": "en"
+        }
       }
     },
     {
@@ -301,6 +314,33 @@
         "@type": "DefinedTerm",
         "name": "4.2 Protecting personal data and privacy",
         "inDefinedTermSet": "DigComp 2.2"
+      },
+      "euonair:aiLearningGuidance": {
+        "@type": "euonair:AiLearningGuidance",
+        "euonair:permissionLevel": {
+          "@id": "euvoc:ai-permission/restricted-to-listed-purposes"
+        },
+        "euonair:permittedPurpose": [
+          {
+            "@id": "euvoc:ai-purpose/explanation"
+          },
+          {
+            "@id": "euvoc:ai-purpose/literature-search"
+          },
+          {
+            "@id": "euvoc:ai-purpose/feedback-on-drafts"
+          }
+        ],
+        "euonair:interactionModeHint": {
+          "@id": "euvoc:ai-interaction/socratic"
+        },
+        "euonair:verificationExpectation": {
+          "@id": "euvoc:ai-verification/verify-and-be-able-to-explain"
+        },
+        "euonair:note": {
+          "@value": "Weigh performance, cost, privacy and the people affected yourself. AI tools may explain concepts, find sources and comment on your draft memo, but do not weigh the arguments or propose the decision.",
+          "@language": "en"
+        }
       }
     }
   ],

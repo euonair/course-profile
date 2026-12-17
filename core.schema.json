@@ -472,6 +472,9 @@
               "inDefinedTermSet"
             ]
           }
+        },
+        "euonair:aiLearningGuidance": {
+          "$ref": "#/$defs/aiLearningGuidance"
         }
       }
     },
@@ -980,6 +983,102 @@
         "euonair:permissionLevel",
         "euonair:disclosureRequirement"
       ]
+    },
+    "aiLearningGuidance": {
+      "description": "A22 Learning guidance on AI use for one outcome (Annex C.2, precedence rule 11): applies to study and preparation only; disclosure, input of course materials, tools, institutional policy and gates stay with the course rule (A11).",
+      "type": "object",
+      "required": [
+        "euonair:permissionLevel"
+      ],
+      "properties": {
+        "euonair:permissionLevel": {
+          "$ref": "#/$defs/aiPermission"
+        },
+        "euonair:permittedPurpose": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ref"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              }
+            }
+          ]
+        },
+        "euonair:excludedPurpose": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ref"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              }
+            }
+          ]
+        },
+        "euonair:interactionModeHint": {
+          "$ref": "#/$defs/ref"
+        },
+        "euonair:verificationExpectation": {
+          "$ref": "#/$defs/ref"
+        },
+        "euonair:note": {
+          "$ref": "#/$defs/langStrings"
+        }
+      },
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "euonair:disclosureRequirement"
+            ]
+          },
+          {
+            "required": [
+              "euonair:disclosureScope"
+            ]
+          },
+          {
+            "required": [
+              "euonair:materialInput"
+            ]
+          },
+          {
+            "required": [
+              "euonair:approvedTool"
+            ]
+          },
+          {
+            "required": [
+              "euonair:institutionalPolicy"
+            ]
+          },
+          {
+            "required": [
+              "euonair:gatedBy"
+            ]
+          },
+          {
+            "required": [
+              "euonair:beforeGate"
+            ]
+          },
+          {
+            "required": [
+              "euonair:assessmentAiClass"
+            ]
+          },
+          {
+            "required": [
+              "euonair:protectsOutcome"
+            ]
+          }
+        ]
+      }
     }
   }
 }

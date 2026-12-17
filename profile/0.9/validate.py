@@ -235,6 +235,18 @@ def run(files: Files) -> tuple[list[tuple[str, str, str, bool]], dict[str, int]]
     both("category described in the record without its list", lambda r: lo(r).update(
         {"euonair:outcomeCategory": {"@id": own + "/methods", "@type": "DefinedTerm", "name": "Methodological competences"}}), False)
     both("category as string literal", lambda r: lo(r).update({"euonair:outcomeCategory": "Fachkompetenz: Wissen"}), False)
+    # Learning guidance per outcome (A22): permission level required; disclosure and gates stay with the course rule.
+    guide = lambda r: lo(r)["euonair:aiLearningGuidance"]
+    both("learning guidance with a disclosure requirement", lambda r: guide(r).update(
+        {"euonair:disclosureRequirement": {"@id": "euvoc:ai-disclosure/statement"}}), False)
+    both("learning guidance with a gate", lambda r: guide(r).update(
+        {"euonair:gatedBy": {"@id": "https://example.edu/course-units/NLP-3060#ac3"}}), False)
+    both("learning guidance without permission level", lambda r: guide(r).pop("euonair:permissionLevel"), False)
+    both("undefined permission level in learning guidance", lambda r: guide(r).update(
+        {"euonair:permissionLevel": {"@id": "euvoc:ai-permission/not-a-real-level"}}), False)
+    both("learning guidance with permission level only (core-level example)", lambda r: lo(r).update(
+        {"euonair:aiLearningGuidance": {"@type": "euonair:AiLearningGuidance",
+                                        "euonair:permissionLevel": {"@id": "euvoc:ai-permission/not-permitted"}}}), True, "minimal-record")
 
     # The published category lists: valid JSON-LD (inline context), and every category used by the examples that
     # belongs to the euvoc: namespace is defined in them, with its list.
